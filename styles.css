@@ -616,7 +616,10 @@ body.cursor-hover .cursor-ring {
   box-shadow: 0 0 20px rgba(94, 234, 212, 0.4);
   transform: translateY(-2px);
 }
-
+/* Resume option - hidden on desktop */
+.mobile-resume-item {
+  display: none;
+}
 /* Mobile Menu Toggle */
 .mobile-toggle {
   display: none;
@@ -684,6 +687,9 @@ body.cursor-hover .cursor-ring {
   .nav-cta {
     display: none;
   }
+  .mobile-resume-item {
+  display: block;
+}
 }
 
 /* =========================================================
