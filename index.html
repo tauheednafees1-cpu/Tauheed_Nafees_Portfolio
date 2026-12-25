@@ -38,6 +38,7 @@
  
 
   <div class="loading-screen" id="loading-screen">
+    <button type="button" class="skip-intro">Skip intro →</button>
     <!-- Header with arcade ping-pong ball game -->
     <div class="loading-header">
       <div class="loader-title">TN <span>/ PORTFOLIO</span></div>
@@ -300,7 +301,7 @@
             class="landing-profile-image hero-profile-image"
             loading="eager"
             decoding="async"
-            onerror="this.onerror=null; this.src='assets/images/profile.png';"
+            onerror="this.onerror=null; this.src='assets/images/profile.jpg';"
           >
         </div>
       </div>
@@ -354,16 +355,16 @@
         <div class="about-content">
           <span class="section-tag">BACKGROUND & PHILOSOPHY</span>
           <h2>Turning Complex Data into Strategic Decisions</h2>
-          <p>
-            I am a Computer Science undergraduate specializing in <strong>Artificial Intelligence & Machine Learning</strong> at Allenhouse Institute of Technology. My passion lies at the intersection of business strategy and quantitative data analytics.
-          </p>
-          <p>
-            Having completed an AICTE & ICAC-approved Data Analytics internship at <strong>Codec Technologies</strong>, I gained practical exposure to data cleaning, Exploratory Data Analysis (EDA), and business visualization using Python, Power BI, Matplotlib, and Seaborn.
-          </p>
-          <p>
-           Whether uncovering high-value customer clusters through RFM scoring or building data-driven inventory and replenishment models to reduce stockout and overstock risk, my goal is to deliver clear, data-backed recommendations that improve operational efficiency and support better business decisions.
-          </p>
+          
+          
+          
 
+          <p>
+            I am a Computer Science (AI & ML) undergraduate at Allenhouse Institute of Technology and an aspiring data analyst.
+          </p>
+          <p>
+            My Data Analytics internship at Codec Technologies gave me practical experience in data cleaning, exploratory analysis and visualization. My projects include RFM customer segmentation and inventory planning using Python, SQL, Excel and Power BI.
+          </p>
           <!-- Key Metrics Counter -->
           <div class="about-stats">
             <div class="stat-box">
@@ -868,6 +869,7 @@
                       <li>Cleaned and transformed transaction data, calculated RFM scores, and assigned customer segments.</li>
                       <li>Analyzed segment-level purchasing behavior to identify high-value VIPs, loyalists, and at-risk customer cohorts.</li>
                       <li>Built an interactive Streamlit dashboard with Customer 360, CLV estimation, and a retention budget planner.</li>
+                      <li>Result: a segment-level view of high-value and at-risk customers to support retention planning.</li>
                     </ul>
                     <div class="carousel-tools">
                       <span class="tools-label">Tech Stack</span>
@@ -888,7 +890,7 @@
                       </a>
                     </div>
                     <p class="demo-dataset-note">
-                      Download the demo dataset from Source Code-> <strong>sample_transactions.csv</strong>
+                      Demo dataset: <strong>sample_transactions.csv</strong> in the source repository.
                     </p>
                   </div>
                 </div>
@@ -951,6 +953,7 @@
                       <li>Analyzed inventory and sales data to uncover demand patterns and stock-level trends across fulfillment hubs.</li>
                       <li>Cleaned and transformed operational data to evaluate inventory performance and demand-related trends.</li>
                       <li>Developed data-driven inventory insights and optimal reorder levels to reduce the risk of overstocking and stockouts.</li>
+                      <li>Result: reorder recommendations and stock-risk views for inventory planning.</li>
                     </ul>
                     <div class="carousel-tools">
                       <span class="tools-label">Tech Stack</span>
@@ -1145,14 +1148,7 @@
         alt="Supplier Risk and Reliability">
     </button>
 
-    <button
-      class="supply-thumb"
-      type="button"
-      data-supply="assets/images/supply5.png">
-      <img
-        src="assets/images/supply5.png"
-        alt="SKU Detail">
-    </button>
+    
 
   </div>
 
@@ -1357,10 +1353,15 @@
              Completed a three-month AICTE & ICAC-approved Data Analytics internship at Codec Technologies, gaining practical exposure to data analytics, preprocessing, and visual reporting.
             </p>
             <ul class="career-bullets">
-              <li>Gained practical exposure to data analytics concepts and developed skills directly applicable to enterprise analytics.</li>
-              <li>Worked extensively with Python data analysis libraries including Seaborn and Matplotlib as part of the internship experience.</li>
+              <li>Explored structured datasets to identify patterns for analytical reporting.</li>
+              <li>Used Seaborn and Matplotlib to visualize data during exploratory analysis.</li>
               <li>Applied data cleaning, exploratory analysis, and visualization techniques to structured datasets during the internship.</li>
             </ul>
+             <button type="button"
+                    class="internship-view-btn"
+                    data-internship="codec">
+              View Documents ↗
+            </button>
           </div>
         </div>
                 <!-- CODTECH IT Solutions Internship -->
@@ -1384,6 +1385,11 @@
               <li>Gained practical exposure to data science concepts and analytical workflows.</li>
               <li>Strengthened technical problem-solving and hands-on data science skills through internship activities.</li>
             </ul>
+            <button type="button"
+                    class="internship-view-btn"
+                    data-internship="codtech">
+              View Documents ↗
+            </button>
           </div>
         </div>
       </div>
@@ -1988,9 +1994,6 @@
   <!-- =========================================================
        15. RESUME MODAL & PRINT VIEW
        ========================================================= -->
-  <!-- =========================================================
-     15. RESUME MODAL & PRINT VIEW
-     ========================================================= -->
 <div class="modal-overlay" id="resume-modal">
   <div class="modal-box" style="max-width: 850px;">
     
@@ -2026,17 +2029,8 @@
         </p>
       </div>
 
-      <button
-        onclick="window.print()"
-        class="btn-primary"
-        style="
-          padding: 10px 22px;
-          font-size: 13px;
-          white-space: nowrap;
-        "
-      >
-        Print / Save PDF
-      </button>
+      
+      <a class="btn-primary resume-download" href="assets/documents/Tauheed-Nafees-Resume.pdf" target="_blank" rel="noopener noreferrer" style="padding: 10px 22px; font-size: 13px; font-weight: 700; color: #071820 !important; background: #5eead4; white-space: nowrap; text-decoration: none;">Open PDF</a>
     </div>
 
     <!-- Resume Content -->
@@ -2175,15 +2169,14 @@
         ">
           Data Analytics Intern |
           Codec Technologies Pvt. Ltd.
-          (Aug 2026 – Sep 2026)
+          (Aug 2026 – Oct 2026)
         </p>
 
         <p style="
           color: #94a3b8;
           font-size: 13px;
         ">
-          three-month AICTE & ICAC-approved internship conducted from
-          20 August 2026 to 19 September 2026.
+          Three-month Data Analytics internship conducted from 1 August 2026 to 31 October 2026.
         </p>
 
         <ul style="
@@ -2192,7 +2185,7 @@
           margin-top: 6px;
         ">
           <li>
-            Completed a structured one-month internship program in Data Analytics.
+            Completed a three-month internship program in Data Analytics.
           </li>
           <li>
             Gained practical exposure to data analytics concepts,
@@ -2460,11 +2453,11 @@
         const candidates = [
           'assets/images/profile.jpg',
           'assets/images/profile.jpeg',
-          'assets/images/profile.png',
+          'assets/images/profile.jpg',
           'assets/images/profile.webp',
           './assets/images/profile.jpg',
           './assets/images/profile.jpeg',
-          './assets/images/profile.png',
+          './assets/images/profile.jpg',
           './assets/images/profile.webp'
         ];
         let index = 0;
@@ -2477,5 +2470,34 @@
       }
     })();
   </script>
+  <dialog id="internship-popup"
+        class="internship-popup"
+        aria-labelledby="internship-popup-title">
+
+  <div class="internship-popup-header">
+
+    <div>
+      <h2 id="internship-popup-title"></h2>
+      <p id="internship-popup-role"></p>
+    </div>
+
+    <button type="button"
+            id="internship-close"
+            aria-label="Close popup">
+      ×
+    </button>
+
+  </div>
+
+  <div class="internship-popup-tabs"
+       role="group"
+       aria-label="Select document">
+  </div>
+
+  <div class="internship-popup-image">
+    <img id="internship-preview" alt="">
+  </div>
+
+</dialog>
 </body>
 </html>
