@@ -630,6 +630,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }, 45);
 }
 runLoadingSequence();
+  document.querySelector('.skip-intro')?.addEventListener('click', () => {
+    loadingScreen?.classList.add('hidden');
+  });
 
   // =========================================================
   // 5. NAVBAR SCROLL & MOBILE MENU
@@ -1089,4 +1092,187 @@ updateCarousel(0);
     });
   }
 
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const popup = document.getElementById("internship-popup");
+  if (!popup) return;
+
+  const internships = {
+    codec: {
+      company: "Codec Technologies",
+      role: "Data Analytics Intern · Aug 2026 – Oct 2026",
+      documents: [
+        {
+          name: "Certificate",
+          image: "codec-certificate.png"
+        },
+        {
+          name: "Offer Letter",
+          image: "codec-offer.png"
+        },
+        {
+          name: "LOR",
+          image: "codec-lor.png"
+        }
+      ]
+    },
+
+    codtech: {
+      company: "CODTECH IT Solutions",
+      role: "Data Science Intern · Jul 2026 – Aug 2026",
+      documents: [
+        {
+          name: "Certificate",
+          image: "codeTech internship certificate.jpg"
+        },
+        {
+          name: "Offer Letter",
+          image: "codTech offer letter.jpg"
+        }
+      ]
+    }
+  };
+
+  const tabs = popup.querySelector(".internship-popup-tabs");
+  const preview = document.getElementById("internship-preview");
+
+  function showDocument(doc, selectedButton) {
+    preview.src = "assets/internships/" + doc.image;
+    preview.alt = doc.name + " preview";
+
+    tabs.querySelectorAll("button").forEach(button => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button === selectedButton)
+      );
+    });
+  }
+
+  document.querySelectorAll(".internship-view-btn")
+    .forEach(button => {
+      button.addEventListener("click", () => {
+        const internship = internships[button.dataset.internship];
+        if (!internship) return;
+
+        document.getElementById("internship-popup-title")
+          .textContent = internship.company;
+
+        document.getElementById("internship-popup-role")
+          .textContent = internship.role;
+
+        tabs.replaceChildren();
+
+        internship.documents.forEach(doc => {
+          const tab = document.createElement("button");
+          tab.type = "button";
+          tab.textContent = doc.name;
+          tab.setAttribute("aria-pressed", "false");
+
+          tab.addEventListener("click", () => {
+            showDocument(doc, tab);
+          });
+
+          tabs.appendChild(tab);
+        });
+
+        showDocument(
+          internship.documents[0],
+          tabs.firstElementChild
+        );
+
+        popup.showModal();
+      });
+    });
+
+  document.getElementById("internship-close")
+    .addEventListener("click", () => popup.close());
+
+  // Close when clicking outside the popup
+  popup.addEventListener("click", event => {
+    const rect = popup.getBoundingClientRect();
+
+    if (
+      event.target === popup &&
+      (event.clientX < rect.left ||
+       event.clientX > rect.right ||
+       event.clientY < rect.top ||
+       event.clientY > rect.bottom)
+    ) {
+      popup.close();
+    }
+  });
+});
+
+// Internship preview zoom and pan
+document.addEventListener("DOMContentLoaded", () => {
+  const popup = document.getElementById("internship-popup");
+  const image = document.getElementById("internship-preview");
+  const frame = popup?.querySelector(".internship-popup-image");
+  if (!popup || !image || !frame) return;
+
+  const resetButton = document.createElement("button");
+  resetButton.type = "button";
+  resetButton.className = "internship-zoom-reset";
+  resetButton.textContent = "Reset";
+  frame.before(resetButton);
+  let zoom = 1, x = 0, y = 0, drag = null;
+
+  function render() {
+    const w = frame.clientWidth, h = frame.clientHeight;
+    const ratio = image.naturalWidth && image.naturalHeight
+      ? Math.min(w / image.naturalWidth, h / image.naturalHeight) : 0;
+    const maxX = Math.max(0, (image.naturalWidth * ratio * zoom - w) / 2);
+    const maxY = Math.max(0, (image.naturalHeight * ratio * zoom - h) / 2);
+    x = Math.max(-maxX, Math.min(maxX, x));
+    y = Math.max(-maxY, Math.min(maxY, y));
+    image.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+    frame.classList.toggle("pan-enabled", zoom > 1);
+  }
+  function reset() {
+    zoom = 1; x = 0; y = 0; drag = null;
+    frame.classList.remove("is-panning");
+    render();
+  }
+  resetButton.addEventListener("click", reset);
+  frame.addEventListener("wheel", event => {
+    event.preventDefault();
+    if (!image.naturalWidth) return;
+    const rect = frame.getBoundingClientRect();
+    const px = event.clientX - rect.left - rect.width / 2;
+    const py = event.clientY - rect.top - rect.height / 2;
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? 400 : 1);
+    const next = Math.max(1, Math.min(4, zoom * Math.exp(-delta * 0.002)));
+    x = px - (px - x) * next / zoom;
+    y = py - (py - y) * next / zoom;
+    zoom = next;
+    if (zoom === 1) { x = 0; y = 0; }
+    render();
+  }, { passive: false });
+  frame.addEventListener("pointerdown", event => {
+    if (zoom <= 1 || event.button !== 0) return;
+    event.preventDefault();
+    drag = { id: event.pointerId, px: event.clientX, py: event.clientY, x, y };
+    frame.setPointerCapture(event.pointerId);
+    frame.classList.add("is-panning");
+  });
+  frame.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.id) return;
+    x = drag.x + event.clientX - drag.px;
+    y = drag.y + event.clientY - drag.py;
+    render();
+  });
+  function stopDrag() {
+    drag = null;
+    frame.classList.remove("is-panning");
+  }
+  frame.addEventListener("pointerup", stopDrag);
+  frame.addEventListener("pointercancel", stopDrag);
+  frame.addEventListener("lostpointercapture", stopDrag);
+  image.addEventListener("load", render);
+  new MutationObserver(reset).observe(image, { attributes: true, attributeFilter: ["src"] });
+  popup.addEventListener("close", reset);
+  window.addEventListener("resize", render);
+  reset();
 });
