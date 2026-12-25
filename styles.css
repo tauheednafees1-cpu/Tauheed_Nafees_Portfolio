@@ -3445,3 +3445,40 @@ body:has(#internship-popup[open]) {
   #resume-modal button, #resume-modal .resume-download { display: none !important; }
   #resume-modal h3 { break-after: avoid; }
 }
+
+
+/* Compact skills cards on mobile */
+@media (max-width: 600px) {
+  .skills-section { padding: 65px 0; }
+  .skills-section .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .skills-section .skill-card {
+    padding: 12px;
+    gap: 9px;
+    border-radius: 12px;
+    min-width: 0;
+  }
+  .skills-section .skill-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+  .skills-section .skill-icon-box svg,
+  .skills-section .skill-icon-box img {
+    width: 17px;
+    height: 17px;
+  }
+  .skills-section .skill-name { font-size: 14px; line-height: 1.3; }
+  .skills-section .skill-category {
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+  }
+  .skills-section .skills-filter { gap: 6px; margin-bottom: 22px; }
+  .skills-section .filter-btn { padding: 7px 11px; font-size: 11px; }
+  .skills-section .soft-skills-heading { margin: 45px 0 22px; }
+  .skills-section .skill-bar-wrap { height: 4px; }
+}
