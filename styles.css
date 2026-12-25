@@ -3257,3 +3257,191 @@ body.cursor-hover .cursor-ring {
 }
 .kinetic-dynamic { transition: opacity .3s ease, transform .3s ease; overflow-wrap: anywhere; }
 .landing-section { padding-top: 130px; }
+
+
+/* Internship document button */
+.internship-view-btn {
+  margin-top: 16px;
+  padding: 9px 16px;
+  border: 1px solid rgba(94, 234, 212, 0.45);
+  border-radius: 9px;
+  background: rgba(94, 234, 212, 0.07);
+  color: #5eead4;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.internship-view-btn:hover {
+  background: rgba(94, 234, 212, 0.15);
+}
+
+/* Centered popup */
+.internship-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(850px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  box-sizing: border-box;
+  padding: clamp(16px, 3vw, 28px);
+  overflow-y: auto;
+  border: 1px solid rgba(94, 234, 212, 0.35);
+  border-radius: 20px;
+  background: #0b1120;
+  color: #fff;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+.internship-popup::backdrop {
+  background: rgba(3, 7, 14, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+/* Header */
+.internship-popup-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.internship-popup-header h2 {
+  margin: 0 0 5px;
+  font-size: clamp(20px, 3vw, 28px);
+}
+
+.internship-popup-header p {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
+}
+
+#internship-close {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid #334155;
+  border-radius: 50%;
+  background: #172033;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* Document selection bar */
+.internship-popup-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0 16px;
+}
+
+.internship-popup-tabs button {
+  padding: 9px 15px;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  background: #111c2d;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.internship-popup-tabs button[aria-pressed="true"] {
+  border-color: #5eead4;
+  background: #153b3b;
+  color: #5eead4;
+}
+
+/* Document image */
+.internship-popup-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: min(60vh, 520px);
+  overflow: hidden;
+  border: 1px solid #263548;
+  border-radius: 10px;
+  background: #060913;
+}
+
+.internship-popup-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* Internship preview zoom and pan */
+html:has(#internship-popup[open]),
+body:has(#internship-popup[open]) {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.internship-zoom-reset {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  background: #111c2d;
+  color: #cbd5e1;
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 12px;
+  margin: 0 0 10px;
+  cursor: pointer;
+}
+#internship-popup .internship-popup-image {
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#internship-popup .internship-popup-image img {
+  transform-origin: center;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+#internship-popup .internship-popup-image.pan-enabled {
+  cursor: grab;
+  touch-action: none;
+}
+#internship-popup .internship-popup-image.is-panning {
+  cursor: grabbing;
+}
+
+
+/* Intro skip and resume printing */
+.skip-intro {
+  position: absolute; top: 20px; right: 24px; z-index: 10;
+  color: #5eead4; background: #111c2d; border: 1px solid #397b78;
+  border-radius: 20px; padding: 8px 16px; cursor: pointer;
+}
+.resume-download {
+  display: inline-flex; align-items: center; color: #5eead4;
+  border: 1px solid #397b78; border-radius: 9px; padding: 9px 14px;
+  text-decoration: none; font-size: 13px; white-space: nowrap;
+}
+#resume-modal .modal-box > div:first-of-type { flex-wrap: wrap; }
+@media print {
+  body > :not(#resume-modal) { display: none !important; }
+  html, body { overflow: visible !important; height: auto !important; background: white !important; }
+  body * { visibility: hidden !important; }
+  #resume-modal, #resume-modal * { visibility: visible !important; }
+  #resume-modal {
+    display: block !important; position: absolute !important;
+    inset: 0 auto auto 0 !important; width: 100% !important;
+    height: auto !important; background: white !important;
+    opacity: 1 !important; overflow: visible !important;
+    padding: 0 !important; backdrop-filter: none !important;
+  }
+  #resume-modal .modal-box {
+    width: 100% !important; max-width: none !important;
+    max-height: none !important; overflow: visible !important;
+    background: white !important; border: 0 !important;
+    box-shadow: none !important; transform: none !important; padding: 12px !important;
+  }
+  #resume-modal * { color: #172033 !important; }
+  #resume-modal button, #resume-modal .resume-download { display: none !important; }
+  #resume-modal h3 { break-after: avoid; }
+}
